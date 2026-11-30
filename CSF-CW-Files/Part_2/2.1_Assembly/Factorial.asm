@@ -1,52 +1,48 @@
-
-// ================================= Factorial ==================================
-// This program calculates the Factorial F of a given number n 
-// At run time:
-//	- The user should enter the value of n into R0., i.e., RAM[0]
-//	- The program then calculate the factorial of n, i.e., F(n)=n!
-//		F(n) = n*(n-1)*(n-2)*......*2*1
-//	- The result F(n) should be saved in RAM[1]
-//	- You should also consider the F(0) case.
-// ==============================================================================
-
-
-// R0: input, R1: result
 @R1
-M=1
+M=1            //set default output to 1
 @R0
-D=M
+D=M            //get input
 @END
-D;JLE
+D;JLE          //if input<=0, stop
+
 @factor
-M=D
-(FACTOR_LOOP)
+M=D            //factor=input
+
+(FactorLoop)
 @factor
 D=M-1
 @END
-D;JLE
+D;JLE          //if factor<=1, end
+
 @factor
 D=M
 @count
-M=D
+M=D            //count=factor
+
 @R1
 D=M
 @addend
-M=D
+M=D            //save previous output to addend
+
 @R1
-M=0
-(MULT_LOOP)
+M=0            //reset output before multiplication
+
+(MulLoop)
 @addend
 D=M
 @R1
-M=D+M
+M=D+M          //output=output+addend
+
 @count
-MD=M-1
-@MULT_LOOP
-D;JGT
+MD=M-1         //count=count-1, D=count
+@MulLoop
+D;JGT          //if count>0, repeat addition
+
 @factor
-M=M-1
-@FACTOR_LOOP
-0;JMP
+M=M-1          //factor=factor-1
+@FactorLoop
+0;JMP          //return to FactorLoop
+
 (END)
 @END
-0;JMP
+0;JMP          
