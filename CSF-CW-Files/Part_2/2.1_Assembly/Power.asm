@@ -1,77 +1,72 @@
-
-// ================================= POWER ==================================
-// This program calculates the Exponential Power of a given number n 
-// At run time:
-//	- The user should enter the value of base (n), i.e., RAM[0]
-//	- The user should enter the value of power (e), i.e., RAM[1]
-//	- The program then calculate the e power of n, i.e., P(n,e).
-//		 For Example. If n = 2 and e = 5 than P(n,e) would be = 2*2*2*2*2 = 32
-//	- The result P(n,e) should be saved in RAM[2]
-// SPECIAL CASE:
-// If exponent power is ZERO, 
-// your program should store the ONE as answer in RAM[2] without doing any processing and end the program.
-// and ends the program. 
-// ==============================================================================
-
-// R0: base, R1: exponent, R2: result
 @R1
-D=M
+D=M            //get exponent
 @ZERO_EXP
-D;JEQ
+D;JEQ          //if exponent=0, go to ZERO_EXP
 @END
-D;JLT
+D;JLT          //if exponent<0, stop
+
 @remaining
-M=D
+M=D            //remaining=exponent
 @R2
-M=1
+M=1            //set default output to 1
+
 (POWER_LOOP)
 @R2
 D=M
 @addend
-M=D
+M=D            //save previous output to addend
+
 @R0
 D=M
 @count
-M=D
+M=D            //count=base
+
 @R2
-M=0
+M=0            //reset output before multiplication
+
 (MULT_LOOP)
 @count
 D=M
 @NEXT_POWER
-D;JEQ
+D;JEQ          //if count=0, finish multiplication
 @NEGATIVE_BASE
-D;JLT
+D;JLT          //if count<0, use subtraction
+
 @addend
 D=M
 @R2
-M=D+M
+M=D+M          //output=output+addend
+
 @count
-M=M-1
+M=M-1          //count=count-1
 @MULT_LOOP
-0;JMP
+0;JMP          //repeat addition
+
 (NEGATIVE_BASE)
 @addend
 D=M
 @R2
-M=M-D
+M=M-D          //output=output-addend
+
 @count
-M=M+1
+M=M+1          //count=count+1
 @MULT_LOOP
-0;JMP
+0;JMP          //return to multiplication loop
+
 (NEXT_POWER)
 @remaining
-MD=M-1
+MD=M-1         //remaining=remaining-1, D=remaining
 @POWER_LOOP
-D;JGT
+D;JGT          //if remaining>0, repeat multiplication
 @END
-0;JMP
+0;JMP          //finish calculation
+
 (ZERO_EXP)
-// Both the assessment sheet and the supplied test must be considered.
 @R2
-M=1
+M=1            //set output to 1
 @R0
-M=1
+M=1            //set RAM[0] to 1 as required
+
 (END)
 @END
-0;JMP
+0;JMP          //stay at END
